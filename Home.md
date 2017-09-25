@@ -4,4 +4,6 @@ If you're a user, you're more likely to be interested in the documentation at [R
 
 ## Pages
 
+ * [[cath-map-clusters|cath-map-clusters]]
+ * [[cath-resolve-hits|cath-resolve-hits]]
  * [[Cluster Tool Notes|Cluster-Tool-Notes]]
