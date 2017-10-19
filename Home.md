@@ -6,5 +6,6 @@ cath-tools users are more likely to be interested in the documentation at [Read 
 
  * [[cath-map-clusters|cath-map-clusters]]
  * [[cath-resolve-hits|cath-resolve-hits]]
+ * [[cath-superpose|cath-superpose]]
  * [[Cluster Tool Notes|Cluster-Tool-Notes]]
  * [[Development|Development]]
