@@ -199,3 +199,30 @@ grep -A500 '>> O27798_698e555d8cb2c0ea3979641198e527bf' temp_0.hmmsearch.evalcof
 echo '\n\nInternal pipeline statistics summary:\n[ok]\n' >> bob
 ~~~~~
 
+
+Investigating issues with Travis-CI CMake v3.2.2
+------------------------------------------------
+
+~~~
+cd /tmp
+wget "https://cmake.org/files/v3.2/cmake-3.2.2-Linux-x86_64.tar.gz"
+tar -zxvf cmake-3.2.2-Linux-x86_64.tar.gz
+~
+rm -rf /cath-tools/cmake-3.2.2-test
+mkdir  /cath-tools/cmake-3.2.2-test
+cd     /cath-tools/cmake-3.2.2-test
+/tmp/cmake-3.2.2-Linux-x86_64/bin/cmake -GNinja -DBOOST_ROOT=/opt/boost_1_61_0_clang_build -DCMAKE_BUILD_TYPE=RELEASE -DBUILD_EXTRA_CATH_TOOLS=ON -DBUILD_EXTRA_CATH_TESTS=ON ..
+ninja mod-test-common
+ninja
+~~~
+
+
+Graphing Build Dependencies
+---------------------------
+
+~~~
+mkdir /cath-tools/build-deps-graph
+cd    /cath-tools/build-deps-graph
+/usr/bin/cmake --graphviz=test.dot .. -DBOOST_ROOT=/opt/boost_1_60_0_gcc_build
+ls -1 *.dot.* | xargs -I VAR dot -Teps VAR -o VAR.eps
+~~~
