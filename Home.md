@@ -9,3 +9,12 @@ cath-tools users are more likely to be interested in the documentation at [Read 
  * [[cath-superpose|cath-superpose]]
  * [[Cluster Tool Notes|Cluster-Tool-Notes]]
  * [[Development|Development]]
+
+## Short-term TODO
+
+ * Add dividers in `cath-superpose` and `cath-refine-align` options usage string.
+ * In `cath-map-clusters`, sort out the very slow `cluster_domains::add_domain` in `seq_domains.insert(...)`.
+ * Commit complete-linkage cluster code.
+ * Complete work on [#2](https://github.com/UCLOrengoGroup/cath-tools/issues/2).
+ * Expose refining options (`aln_glue_style`)
+ * Add options for superposing on specified residues (Tolu)
