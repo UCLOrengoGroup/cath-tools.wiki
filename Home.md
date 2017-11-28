@@ -13,9 +13,10 @@ cath-tools users are more likely to be interested in the documentation at [Read 
 ## Short-term TODO
  * Make the error for running `cath-ssap` in `/` less ugly (warn and write alignment to `/tmp`)
  * ~~Add dividers in `cath-superpose` and `cath-refine-align` options usage string.~~
- * In `cath-map-clusters`, sort out the very slow `cluster_domains::add_domain` in `seq_domains.insert(...)`.
+ * ~~In `cath-map-clusters`, sort out the very slow `cluster_domains::add_domain` in `seq_domains.insert(...)`.~~
  * Commit complete-linkage cluster code.
- * Complete work on [#2](https://github.com/UCLOrengoGroup/cath-tools/issues/2).
+ * Add a complete-linkage clustering executable.
+ * Complete [#2](https://github.com/UCLOrengoGroup/cath-tools/issues/2), by exposing option.
  * Expose refining options (`aln_glue_style`)
  * Add options for superposing on specified residues (Tolu)
  * [#49](https://github.com/UCLOrengoGroup/cath-tools/issues/49) ("Some pairs fail under cath-ssap that work with SSAP")
