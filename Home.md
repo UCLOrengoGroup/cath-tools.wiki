@@ -16,7 +16,7 @@ cath-tools users are more likely to be interested in the documentation at [Read 
  * ~~Add dividers in `cath-superpose` and `cath-refine-align` options usage string.~~
  * ~~In `cath-map-clusters`, sort out the very slow `cluster_domains::add_domain` in `seq_domains.insert(...)`.~~
  * ~~Commit complete-linkage cluster code.~~
- * Make `cath-superpose` etc fire up PyMOL by default
+ * ~~Make `cath-superpose` etc fire up PyMOL by default~~
  * Add a complete-linkage clustering executable.
  * ~~Complete [#2](https://github.com/UCLOrengoGroup/cath-tools/issues/2), by exposing option.~~
  * Expose refining options (`aln_glue_style`)
