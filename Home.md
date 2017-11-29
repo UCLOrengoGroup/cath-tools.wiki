@@ -12,7 +12,7 @@ cath-tools users are more likely to be interested in the documentation at [Read 
 
 ## Short-term TODO
  * ~~Make the error for running `cath-ssap` in `/` less ugly (warn and write alignment to `/tmp`)~~
- * Replace `std::perror` with `std::strerror`
+ * ~~Replace `std::perror` with `std::strerror`~~
  * ~~Add dividers in `cath-superpose` and `cath-refine-align` options usage string.~~
  * ~~In `cath-map-clusters`, sort out the very slow `cluster_domains::add_domain` in `seq_domains.insert(...)`.~~
  * ~~Commit complete-linkage cluster code.~~
@@ -23,3 +23,4 @@ cath-tools users are more likely to be interested in the documentation at [Read 
  * [#49](https://github.com/UCLOrengoGroup/cath-tools/issues/49) ("Some pairs fail under cath-ssap that work with SSAP")
  * [#50](https://github.com/UCLOrengoGroup/cath-tools/issues/50) ("Some cath-ssaps work with --prot-src-files of PDB_DSSP but not PDB")
  * ~~Eradicate many `using namespace`s from the code~~
+ * Check `cath-map-clusters` on Pfam data
