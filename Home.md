@@ -17,7 +17,7 @@ cath-tools users are more likely to be interested in the documentation at [Read 
  * ~~In `cath-map-clusters`, sort out the very slow `cluster_domains::add_domain` in `seq_domains.insert(...)`.~~
  * ~~Commit complete-linkage cluster code.~~
  * Add a complete-linkage clustering executable.
- * Complete [#2](https://github.com/UCLOrengoGroup/cath-tools/issues/2), by exposing option.
+ * ~~Complete [#2](https://github.com/UCLOrengoGroup/cath-tools/issues/2), by exposing option.~~
  * Expose refining options (`aln_glue_style`)
  * Add options for superposing on specified residues (Tolu)
  * [#49](https://github.com/UCLOrengoGroup/cath-tools/issues/49) ("Some pairs fail under cath-ssap that work with SSAP")
