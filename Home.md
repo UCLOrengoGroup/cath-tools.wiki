@@ -25,6 +25,7 @@ cath-tools users are more likely to be interested in the documentation at [Read 
  * [#50](https://github.com/UCLOrengoGroup/cath-tools/issues/50) ("Some cath-ssaps work with --prot-src-files of PDB_DSSP but not PDB")
  * ~~Eradicate many `using namespace`s from the code~~
  * Check `cath-map-clusters` on Pfam data
+ * Add collapsing to CRH HTML
 
 Post-tasks:
  * Do a release
