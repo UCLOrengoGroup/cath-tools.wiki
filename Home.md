@@ -19,7 +19,7 @@ cath-tools users are more likely to be interested in the documentation at [Read 
  * ~~Make `cath-superpose` etc fire up PyMOL by default~~
  * Add a complete-linkage clustering executable.
  * ~~Complete [#2](https://github.com/UCLOrengoGroup/cath-tools/issues/2), by exposing option.~~
- * Expose refining options (`aln_glue_style`)
+ * ~~Expose refining options (`aln_glue_style`)~~
  * Add options for superposing on specified residues (Tolu)
  * [#49](https://github.com/UCLOrengoGroup/cath-tools/issues/49) ("Some pairs fail under cath-ssap that work with SSAP")
  * [#50](https://github.com/UCLOrengoGroup/cath-tools/issues/50) ("Some cath-ssaps work with --prot-src-files of PDB_DSSP but not PDB")
