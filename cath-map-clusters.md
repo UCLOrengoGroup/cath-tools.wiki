@@ -1,5 +1,6 @@
 ## Possible Future Features
 
+ * Handle heavily overlapping domains, eg as in Pfam
  * In batch mode, add a table to the summary with a row per batch
  * Possibly split  "Domains from Map-From Clusters" numbers entry
  * Add new number start point (and could be an extra optional column in the multi-batch file)
