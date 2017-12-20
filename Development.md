@@ -139,29 +139,11 @@ find source -iname '*.hpp' | sort | grep third_party_code -v | xargs -P 4 -I VAR
 Fixing header guards
 --------------------
 
-Whilst the header guards start with one underscore (contrary to clang-tidy's preference):
+Ensure you're using a recent `clang-tidy` (roughly &ge; v4.0) because old versions didn't handle `.hpp` file suffixes very well. Then:
 
-~~~~~no-highlight
-find $PWD/source -type f -iname '*.hpp' | sort | grep -vw 'third_party_code' | sed 's/\.hpp$//g' | xargs -I VAR -P 8 ln -s VAR.hpp VAR.h
-find $PWD/source -type l -iname '*.h'   | sort | xargs -I VAR -P 4 /bin/tcsh -c "clang-tidy -fix -checks=llvm-header-guard VAR -- -x c++ -std=c++1y -isystem /opt/boost_1_60_0_clang_build/include -isystem rapidjson/include -I source -I source/src_clustagglom -I source/src_common -I source/src_test -I source/uni || true"
-find $PWD/source -type l -iname '*.h'   | sort | xargs rm -f
-find $PWD/source -type f -iname '*.h'   | sort | grep -vw 'third_party_code' | xargs sed -i 's/#ifndef __CATH_TOOLS_SOURCE_/#ifndef _CATH_TOOLS_SOURCE_/g'
-find $PWD/source -type f -iname '*.h'   | sort | grep -vw 'third_party_code' | xargs sed -i 's/#define __CATH_TOOLS_SOURCE_/#define _CATH_TOOLS_SOURCE_/g'
-find $PWD/source -type f -iname '*.h'   | sort | grep -vw 'third_party_code' | sed 's/\.h$//g' | xargs -I VAR diff -C1 VAR.hpp VAR.h
-find $PWD/source -type f -iname '*.h'   | sort | grep -vw 'third_party_code' | sed 's/\.h$//g' | xargs -I VAR diff -C1 VAR.hpp VAR.h -q | awk '{print $4}' | xargs -I VAR mv VAR VARpp
-find $PWD/source -type f -iname '*.h'   | sort | grep -vw 'third_party_code' | xargs rm -f
 ~~~~~
-
-...or once all the header guards have been changed to start with two underscores...
-
-~~~~~no-highlight
-find $PWD/source -type f -iname '*.hpp' | sort | grep -vw 'third_party_code' | sed 's/\.hpp$//g' | xargs -I VAR -P 8 ln -s VAR.hpp VAR.h
-find $PWD/source -type l -iname '*.h'   | sort | xargs -I VAR -P 4 /bin/tcsh -c "clang-tidy -fix -checks=llvm-header-guard VAR -- -x c++ -std=c++1y -isystem /opt/boost_1_60_0_clang_build/include -isystem rapidjson/include -I source -I source/src_clustagglom -I source/src_common -I source/src_test -I source/uni || true"
-find $PWD/source -type l -iname '*.h'   | sort | xargs rm -f
-find $PWD/source -type f -iname '*.h'   | sort | grep -vw 'third_party_code' | sed 's/\.h$//g' | xargs -I VAR diff -C1 VAR.hpp VAR.h
-find $PWD/source -type f -iname '*.h'   | sort | grep -vw 'third_party_code' | sed 's/\.h$//g' | xargs -I VAR mv       VAR.h   VAR.hpp
+find $PWD/source -iname '*.hpp' | sort | grep -vw 'third_party_code' | xargs -I VAR -P 4 /bin/tcsh -c "clang-tidy -fix -checks=llvm-header-guard VAR -- -x c++ -std=c++1y -isystem /opt/boost_1_60_0_clang_build/include -isystem rapidjson/include -I source -I source/src_clustagglom -I source/src_common -I source/src_test -I source/uni || true"
 ~~~~~
-
 
 Assessing with all clang-tidy checks
 --
