@@ -29,6 +29,8 @@ cath-tools users are more likely to be interested in the documentation at [Read 
  * Add the [CMC sorting criteria](http://cath-tools.readthedocs.io/en/latest/tools/cath-map-clusters/#sorting-criteria-for-new-unmapped-clusters) to the usage in a "Detailed help" block
  * In CMC's "Skipping entry [...]" error message, consider adding a summary of (one of) the conflicting domains.
  * Add collapsing to CRH HTML
+ * Draw figures for how CRH works
+ * Write simple script for simple CRH video
 
 Post-tasks:
  * Do a release
