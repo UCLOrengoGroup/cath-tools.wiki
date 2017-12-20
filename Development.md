@@ -1,19 +1,16 @@
-
-Development
-===========
+# Development
 
 This page contains extra information that may be useful for anyone working on the development of cath-tools. For information on how to set up a standard build of the code, see [Build](build).
 
-Doxygen Code Documentation
---------------------------
+
+## Doxygen Code Documentation
 
 Much of the code is documented inline with Doxygen. To view it, install doxygen, run `doxygen` in the cath-tools root directory and then view `doxygen_documentation/html/index.html` in a browser.
 
 <!-- TODO: Set up Doxygen build? -->
 
 
-Compiling Multiple Versions (release/relwithdebinfo/debug)
-----------------------------------------------------------
+## Compiling Multiple Versions (release/relwithdebinfo/debug)
 
 To compile multiple versions, you can put them in individual directories. First make sure that you don't have any
 build files in the root directory and then run something like:
@@ -33,57 +30,63 @@ NOTE: the debug build requires a debug version of Boost built with `_GLIBCXX_DEB
 horrible, non-obvious errors. If you really want to build a debug version without doing this, you can work around this issue by removing all
 mentions of `-D_GLIBCXX_DEBUG` from CMakeLists.txt.
 
-Example CMake Commands
-----------------------
 
-**clang_debug**
+## Example CMake Commands
+
+
+### clang_debug
 
 ~~~~~no-highlight
 /usr/bin/cmake -DCMAKE_BUILD_TYPE=DEBUG          -DBUILD_SHARED_LIBS=ON -DBOOST_ROOT=/opt/boost_1_60_0_clang_build -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_CXX_FLAGS="-stdlib=libc++" ..
 ~~~~~
 
-**clang_release**
+
+### clang_release
 
 ~~~~~no-highlight
 /usr/bin/cmake -DCMAKE_BUILD_TYPE=RELEASE                               -DBOOST_ROOT=/opt/boost_1_60_0_clang_build -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_CXX_FLAGS="-stdlib=libc++" ..
 ~~~~~
 
-**clang_relwithdebinfo**
+
+### clang_relwithdebinfo
 
 ~~~~~no-highlight
 /usr/bin/cmake -DCMAKE_BUILD_TYPE=RELWITHDEBINFO                        -DBOOST_ROOT=/opt/boost_1_60_0_clang_build -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_CXX_FLAGS="-stdlib=libc++" ..
 ~~~~~
 
-**gcc_debug**
+
+### gcc_debug
 
 ~~~~~no-highlight
 /usr/bin/cmake -DCMAKE_BUILD_TYPE=DEBUG          -DBUILD_SHARED_LIBS=ON -DBOOST_ROOT=/opt/boost_1_60_0_gcc_build                                                                                                              ..
 ~~~~~
 
-**gcc_release**
+
+### gcc_release
 
 ~~~~~no-highlight
 /usr/bin/cmake -DCMAKE_BUILD_TYPE=RELEASE                               -DBOOST_ROOT=/opt/boost_1_60_0_gcc_build                                                                                                              ..
 ~~~~~
 
-**gcc_relwithdebinfo**
+
+### gcc_relwithdebinfo
 
 ~~~~~no-highlight
 /usr/bin/cmake -DCMAKE_BUILD_TYPE=RELWITHDEBINFO                        -DBOOST_ROOT=/opt/boost_1_60_0_gcc_build                                                                                                              ..
 ~~~~~
 
-Consider using ninja instead of make
-------------------------------------
+
+## Consider using ninja instead of make
 
 If you're developing, consider using ninja instead of make. It's a drop-in replacement that's much quicker to get started, which can make a big difference on incremental builds. To use ninja, install a suitable package and add `-GNinja` to your CMake commands.
 
-Shared Versus Static
-----------------
+
+## Shared Versus Static
 
 At present, the builds are all completely static. This should be made more configurable in the future so that (at least debug) builds can be run in static mode using the CMake flag `-DBUILD_SHARED_LIBS=ON`.
 
-Clang Static Analzyer
---------------------------------------
+
+## Clang Static Analzyer
 
 Want to search for bugs in the code? These instructions aim to help you run Clang-based static analysis. (TODO: Get this running on a CI server, such as Travis-CI.)
 
@@ -94,7 +97,6 @@ dpkg -l | grep clang | awk '{print $2}' | xargs dpkg -L | grep analyzer
 ~~~~~
 
 Then substitute their locations into the following commands and then run the commands, starting in the root of the cath-tools project:
-
 
 ~~~~~no-highlight
 mkdir build-analyze && cd build-analyze
@@ -110,43 +112,46 @@ scan-build make
 To get parallel compilation, you can append ` -j #` to the `scan-build make` (where `#` is the number of threads).
 
 
+## Checking headers compile independently
 
-Checking headers compile independently
---------------------------------------
 
-Clang:
+### Clang
 
 ~~~~~no-highlight
 find source -iname '*.hpp' | sort | grep third_party_code -v | xargs -P 4 -I VAR clang++ -DBOOST_LOG -std=c++1y -stdlib=libc++ -W -Wall -Werror -Wextra -Wno-unused-const-variable -Wno-unused-local-typedef -Wsign-compare -Wcast-qual -Wconversion -Wnon-virtual-dtor -pedantic -ftemplate-backtrace-limit=0 -c -o /tmp/.comp_clang.dummy.header.o -isystem /opt/boost_1_60_0_clang_build/include -isystem rapidjson/include -I source -I source/src_clustagglom -I source/src_common -I source/src_test -I source/uni VAR
 ~~~~~
 
-GCC:
+
+### GCC
 
 ~~~~~no-highlight
 find source -iname '*.hpp' | sort | grep third_party_code -v | xargs -P 4 -I VAR g++     -DBOOST_LOG -std=c++1y                -W -Wall -Werror -Wextra -Wno-unused-const-variable -Wno-unused-local-typedef -Wsign-compare -Wcast-qual -Wconversion -Wnon-virtual-dtor -pedantic -ftemplate-backtrace-limit=0 -c -o /tmp/.comp_gcc.dummy.header.o   -isystem /opt/boost_1_60_0_gcc_build/include   -isystem rapidjson/include -I source -I source/src_clustagglom -I source/src_common -I source/src_test -I source/uni VAR
 ~~~~~
 
 
-Fixing trailing namespace comments
-----------------------------------
+## Using clang-tidy checks and fixes
+
+
+### Use a recent `clang-tidy`
+
+It's worth using a recent version of `clang-tidy` because it's being improved rapidly (eg before v4.0 it didn't handle `.hpp` file suffixes for header guards). Consider downloading the latest from [releases.llvm.org](http://releases.llvm.org).
+
+
+### Fixing trailing namespace comments
 
 ~~~~~no-highlight
 find source -iname '*.hpp' | sort | grep third_party_code -v | xargs -P 4 -I VAR /bin/tcsh -c "clang-tidy -fix -checks=llvm-namespace-comment VAR -- -std=c++1y -isystem /opt/boost_1_60_0_clang_build/include -isystem rapidjson/include -I source -I source/src_clustagglom -I source/src_common -I source/src_test -I source/uni || true"
 ~~~~~
 
 
-
-Fixing header guards
---------------------
-
-Ensure you're using a recent `clang-tidy` (roughly &ge; v4.0) because old versions didn't handle `.hpp` file suffixes very well. Then:
+### Fixing header guards
 
 ~~~~~
 find $PWD/source -iname '*.hpp' | sort | grep -vw 'third_party_code' | xargs -I VAR -P 4 /bin/tcsh -c "clang-tidy -fix -checks=llvm-header-guard VAR -- -x c++ -std=c++1y -isystem /opt/boost_1_60_0_clang_build/include -isystem rapidjson/include -I source -I source/src_clustagglom -I source/src_common -I source/src_test -I source/uni || true"
 ~~~~~
 
-Assessing with all clang-tidy checks
---
+
+### Assessing with all clang-tidy checks
 
 Prefer using more recent version of clang-tidy; it's changing fast.
 
@@ -164,8 +169,7 @@ find source -iname '*.?pp' | sort | grep third_party_code -v | xargs -P 4 -I VAR
 ~~~~~
 
 
-Dumping class/struct memory layouts
------------------------------------
+## Dumping class/struct memory layouts
 
 ~~~~~no-highlight
 clomp source/file/pdb/pdb_atom.hpp -Xclang -fdump-record-layouts > /tmp/clang_pdb_atom_layout.txt
@@ -173,8 +177,7 @@ grep pdb_atom -A60 /tmp/clang_pdb_atom_layout.txt
 ~~~~~
 
 
-Simplifying hmmsearch output files for cath-resolve-hits
---------------------------------------------------------
+## Simplifying hmmsearch output files for cath-resolve-hits
 
 ~~~~~no-highlight
 grep -A500 '>> O27798_698e555d8cb2c0ea3979641198e527bf' temp_0.hmmsearch.evalcoff0.001 | tr '\n' '@' | sed 's/@>>/\n>>/g' | sed 's/@Internal pipeline statistics summary/\nInternal pipeline statistics summary/g' | grep -v 'Internal pipeline statistics summary' | grep O27798_698e555d8cb2c0ea3979641198e527bf | tr '@' '\n' > bob
@@ -182,8 +185,9 @@ echo '\n\nInternal pipeline statistics summary:\n[ok]\n' >> bob
 ~~~~~
 
 
-Investigating issues with Travis-CI CMake v3.2.2
-------------------------------------------------
+## Investigating issues with Travis-CI CMake v3.2.2
+
+**TODO: Consider removing this now that Travis-CI has upgraded its CMake to 3.9.2, as of 12th December 2017**
 
 ~~~
 cd /tmp
@@ -199,8 +203,7 @@ ninja
 ~~~
 
 
-Graphing Build Dependencies
----------------------------
+## Graphing Build Dependencies
 
 ~~~
 mkdir /cath-tools/build-deps-graph
