@@ -26,7 +26,7 @@ cath-tools users are more likely to be interested in the documentation at [Read 
  * ~~Eradicate many `using namespace`s from the code~~
  * ~~Check `cath-map-clusters` on Pfam data~~
  * Improve 'Cannot parse cluster membership [...]' messages in cluster/file/cluster_membership_file.cpp as encountered by CMC (ideally: include line number, include line, don't wrap in exception message).
- * Add the [CMC sorting criteria](http://cath-tools.readthedocs.io/en/latest/tools/cath-map-clusters/#sorting-criteria-for-new-unmapped-clusters) to the usage in a "Detailed help" block
+ * ~~Add the [CMC sorting criteria](http://cath-tools.readthedocs.io/en/latest/tools/cath-map-clusters/#sorting-criteria-for-new-unmapped-clusters) to the usage in a "Detailed help" block~~
  * In CMC's "Skipping entry [...]" error message, consider adding a summary of (one of) the conflicting domains.
  * Add collapsing to CRH HTML
  * Draw figures for how CRH works
