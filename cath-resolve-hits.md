@@ -7,3 +7,4 @@
  * Make CRH handle more of the processing of discontinuous models that's currently handled by Gene3D and then:
    * Use this to improve the way the `--min-dc-hmm-coverage` option works (currently identifies those domains with a regular expression on the ID).
    * Consider making `--min-hmm-coverage` and/or any discontinuous options public.
+ * Improve helpfulness on failure to parse input (eg "Unable to parse/process resolve-hits input data") - eg remind the user of the possible `--input-format` options?
