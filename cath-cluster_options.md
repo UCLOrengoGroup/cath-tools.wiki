@@ -2,29 +2,31 @@
 
 ## Options
 
+~~~
 positional argument: links-file
---links-infile
---names-infile
+  --links-infile
+  --names-infile
 
-[required] --levels
-[required] --links-dirn CLOSENESS/DISTANCE
---column                must be >=3
---rank-cols
+  [required] --levels
+  [required] --links-dirn CLOSENESS/DISTANCE
+  --column                must be >=3
+  --rank-cols
 
 Cluster outputs:
---clusters-to-file     (or '-' for stdout)
---merges-to-file       (or '-' for stdout)
---clust-spans-to-file  (only if one level of clustering) (or '-' for stdout)
---reps-to-file         (only if one level of clustering) (or '-' for stdout)
+  --clusters-to-file     (or '-' for stdout)
+  --merges-to-file       (or '-' for stdout)
+  --clust-spans-to-file  (only if one level of clustering) (or '-' for stdout)
+  --reps-to-file         (only if one level of clustering) (or '-' for stdout)
 
 Cluster outputs (hidden):
---sorted-links-to-file (hidden)  (or '-' for stdout)
+  --sorted-links-to-file (hidden)  (or '-' for stdout)
+~~~
 
 ## Handling
 
-Warn if no names file
-Error if multiple levels and incompatible options
-Warn if levels are not ordered
+ * Warn if no names file
+ * Error if multiple levels and incompatible options
+ * Warn if levels are not ordered
 
 ## TCluster notes
 
