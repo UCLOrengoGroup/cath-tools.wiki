@@ -31,6 +31,7 @@ cath-tools users are more likely to be interested in the documentation at [Read 
  * Add collapsing to CRH HTML
  * Draw figures for how CRH works
  * Write simple script for simple CRH video
+ * Blog about superfamily superpositions
 
 Post-tasks:
  * Do a release
