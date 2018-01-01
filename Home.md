@@ -34,6 +34,7 @@ cath-tools users are more likely to be interested in the documentation at [Read 
  * Blog about superfamily superpositions
 
 Post-tasks:
+ * Update usages in docs
  * Do a release
  * Remove temporary binaries from my `~/bin` directory
  * Update `update/trunk/database/get_cath_tools_domain_defns_of_domain_ids.sql` and `update/trunk/database/get_cath_tools_domain_defns_of_superfamily.sql`
