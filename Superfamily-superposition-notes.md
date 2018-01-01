@@ -11,7 +11,10 @@ The approach is to use `cath-ssap` to perform alignments between each of the pai
 
 `cath-superpose` uses.
 
-
+http://www.cathdb.info/version/v4_0_0/molscript/3.70.10.10/L?colour=alignbow
+http://www.cathdb.info/version/v4_1_0/molscript/3.30.1370.60/L?colour=alignbow
+http://www.biochem.ucl.ac.uk/~ucbctnl/3.30.1370.60.ssap_rainbow_superposition.850.jpg
+http://www.biochem.ucl.ac.uk/~ucbctnl/3.30.1370.60.light_refining.850.jpg
 
 
 This allows us to colour along the alignment.
