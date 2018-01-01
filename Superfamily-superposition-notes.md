@@ -1,2 +1,52 @@
 # Superfamily Superposition Notes
 
+
+Recently, Natalie Dawson and I have been working on generating the superfamily superpositions for CATH v4.2.0 and we'd like to tell you about what we've been doing, what improvements we've made and how you can use our tools to generate your own superpositions. Along the way, there should be plenty of ravishing pictures of proteins.
+
+For the last few releases of CATH, I've been generating a superposition for each superfamily, containing all of its sequence representatives (from complete-linkage clusters at 35% sequence). We show images of each of these superpositions on the CATH superfamily pages (eg http://www.cathdb.info/version/latest/superfamily/3.30.1370.60/superposition) and provide a downloadable PyMOL script. We think these superpositions are a great way to get a sense of what a superfamily is all about. They often show a conserved structural core, even amongst proteins whose sequences have diverged hugely.
+
+We generate these superpositions using `cath-ssap` and `cath-superpose`, two C++ programs from our [cath-tools](`cath-tools.readthedocs.io`) project. You can download executable cath-tools binaries from [here](https://github.com/UCLOrengoGroup/cath-tools/releases/latest).
+
+The approach is to use `cath-ssap` to perform alignments between each of the pairs of domains and the use `cath-superpose` to combine these alignments into a multiple alignment and superposition.
+
+`cath-superpose` uses.
+
+
+
+
+This allows us to colour along the alignment.
+
+
+
+I've been working to make `cath-superpose` easier to use:
+--do-the-ssaps
+
+
+
+Handover
+
+
+Previously have added
+Including MSE residues
+
+Including DNA/RNA ligands etc
+
+
+Orientation
+reduce fog
+
+
+Trim images
+
+Gravity
+
+
+Future work
+
+Rerender individual chains, domains 
+
+Tighten (for this example image, I've also rendered it with PyMOL's ray trace done a cheeky ray trace which
+--align-refining
+
+
+Please try `cath-tools` out for yourself. Let us know what you think and star the GitHub repo if you find it useful.
