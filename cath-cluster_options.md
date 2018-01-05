@@ -1,5 +1,9 @@
 # cath-cluster notes
 
+## TODO
+
+ * Remove filtering on overlap > 80 and update tests
+
 ## Options
 
 ~~~
