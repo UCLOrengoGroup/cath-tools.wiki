@@ -3,6 +3,7 @@
 ## TODO
 
  * Remove filtering on overlap > 80 and update tests
+ * Enforce `--column` (&geq; 3); map `--column` from being offset 1 to offset 0
 
 ## Options
 
