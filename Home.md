@@ -10,8 +10,12 @@ cath-tools users are more likely to be interested in the documentation at [Read 
  * [[Development|Development]]
 
 ## Short-term TODO
- * ~~Add a complete-linkage clustering executable.~~
+ * Draw figures for how CRH works
+ * Write simple script for simple CRH video
+ * Blog about superfamily superpositions
+ * Add executable-level tests for `cath-cluster`
  * Add options for superposing on specified residues (Tolu)?
+ * ~~Add a complete-linkage clustering executable.~~
  * ~~Make the error for running `cath-ssap` in `/` less ugly (warn and write alignment to `/tmp`)~~
  * ~~Replace `std::perror` with `std::strerror`~~
  * ~~Add dividers in `cath-superpose` and `cath-refine-align` options usage string.~~
@@ -26,14 +30,7 @@ cath-tools users are more likely to be interested in the documentation at [Read 
  * ~~Add the [CMC sorting criteria](http://cath-tools.readthedocs.io/en/latest/tools/cath-map-clusters/#sorting-criteria-for-new-unmapped-clusters) to the usage in a "Detailed help" block~~
  * <sub> will leave for now </sub> ~~In CMC's "Skipping entry [...]" error message, consider adding a summary of (one of) the conflicting domains.~~
  * ~~Add collapsing to CRH HTML~~
-
-Post-tasks:
  * ~~Update usages in docs~~
  * ~~Do a release~~
  * ~~Remove temporary binaries from my `~/bin` directory~~
  * ~~Update `update/trunk/database/get_cath_tools_domain_defns_of_domain_ids.sql` and `update/trunk/database/get_cath_tools_domain_defns_of_superfamily.sql`~~
-
-Non-`cath-tools` tasks:
- * Draw figures for how CRH works
- * Write simple script for simple CRH video
- * Blog about superfamily superpositions
