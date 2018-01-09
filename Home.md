@@ -7,11 +7,10 @@ cath-tools users are more likely to be interested in the documentation at [Read 
  * [[cath-map-clusters|cath-map-clusters]]
  * [[cath-resolve-hits|cath-resolve-hits]]
  * [[cath-superpose|cath-superpose]]
- * [[Cluster Tool Notes|Cluster-Tool-Notes]]
  * [[Development|Development]]
 
 ## Short-term TODO
- * Add a complete-linkage clustering executable.
+ * ~~Add a complete-linkage clustering executable.~~
  * Add options for superposing on specified residues (Tolu)?
  * ~~Make the error for running `cath-ssap` in `/` less ugly (warn and write alignment to `/tmp`)~~
  * ~~Replace `std::perror` with `std::strerror`~~
