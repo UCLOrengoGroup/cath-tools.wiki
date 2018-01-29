@@ -211,3 +211,27 @@ cd    /cath-tools/build-deps-graph
 /usr/bin/cmake --graphviz=test.dot .. -DBOOST_ROOT=/opt/boost_1_60_0_gcc_build
 ls -1 *.dot.* | xargs -I VAR dot -Teps VAR -o VAR.eps
 ~~~
+
+## Notes on improving module-level structure
+
+Proposed rules for auto-generation of CMake variables:
+ * `fixture` is part of TESTSOURCES
+ * `detail` is separate library that (in CMake) is a *private* dependency of the corresponding library
+
+Seriously consider making separate modules for gsl/rapidjson so that it needn't be targeted by everything that uses common.
+
+Violations:
+ * `biocore/residue_id.hpp` includes `structure/structure_type_aliases.hpp`
+
+Source files that include rapidjson:
+ * `common/rapidjson_addenda/rapidjson_writer.hpp`
+ * `resolve_hits/read_and_process_hits/hits_processor/write_json_hits_processor.hpp`
+
+Source files that include <gsl/[...]>
+ * `common/gsl/get_determinant.hpp`
+ * `common/gsl/gsl_matrix_wrp.hpp`
+ * `common/gsl/gsl_permutation_wrp.hpp`
+ * `common/gsl/gsl_vector_wrp.hpp`
+ * `structure/geometry/orient.cpp`
+ * `structure/geometry/pca.cpp`
+ * `structure/geometry/superpose_fit.cpp`
