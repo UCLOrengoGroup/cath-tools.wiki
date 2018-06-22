@@ -208,8 +208,9 @@ ninja
 ~~~
 mkdir /cath-tools/build-deps-graph
 cd    /cath-tools/build-deps-graph
+echo 'set( GRAPHVIZ_GRAPH_HEADER "node [ color=navy, fontname=\"Helvetica bold\", fontcolor=white, fontsize=12, style=filled ]" )' > /cath-tools/build-deps-graph/CMakeGraphVizOptions.cmake
 /usr/bin/cmake --graphviz=test.dot .. -DBOOST_ROOT=/opt/boost_1_60_0_gcc_build
-ls -1 *.dot.* | xargs -I VAR dot -Teps VAR -o VAR.eps
+ls -1 *.dot *.dot.* | xargs -I VAR dot -Teps VAR -o VAR.eps
 ~~~
 
 ## Notes on improving module-level structure
