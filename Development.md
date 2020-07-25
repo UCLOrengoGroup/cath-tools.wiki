@@ -2,6 +2,23 @@
 
 This page contains extra information that may be useful for anyone working on the development of cath-tools. For information on how to set up a standard build of the code, see [Build](build).
 
+## To Do
+
+### rapidjson
+
+Clang's UndefinedBehaviorSanitizer reports during a run of `build-test`:
+
+~~~no-highlight
+../rapidjson/include/rapidjson/internal/stack.h:117:13: runtime error: applying non-zero offset 16 to null pointer
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../rapidjson/include/rapidjson/internal/stack.h:117:13 in 
+../rapidjson/include/rapidjson/internal/stack.h:117:13: runtime error: applying non-zero offset 1 to null pointer
+~~~
+
+This smells like genuine UB (ie like ubsan's report is a true-positive).
+
+It seems this area of code has been updated in more recent versions of `rapidjson` so this may have been fixed. It would be good to upgrade. Perhaps via Conan? Or perhaps move to "JSON for Modern C++ version", though that would probably involve more work.
+
 ## Doxygen Code Documentation
 
 Much of the code is documented inline with Doxygen. To view it, install doxygen, run `doxygen` in the cath-tools root directory and then view `doxygen_documentation/html/index.html` in a browser.
